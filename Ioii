@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快乐！</title>
+    <style>
+        :root {
+            --primary-color: #ffafbd;
+            --secondary-color: #ffc3a0;
+            --text-color: #d85a7f;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            font-family: 'Microsoft YaHei', sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: bounce 2s infinite;
+        }
+
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        /* 气球动画 */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 50px;
+            height: 70px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 50%;
+            animation: float up 6s infinite ease-in;
+            z-index: 1;
+        }
+
+        @keyframes up {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .btn-gift {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #fff;
+            color: var(--text-color);
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-gift:hover {
+            transform: scale(1.1);
+            background: var(--text-color);
+            color: white;
+        }
+
+        /* 隐藏的惊喜 */
+        #surprise {
+            display: none;
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="main-content">
+            <h1>🎂 生日快乐！</h1>
+            <p class="message">愿你眼里的星星永远璀璨，<br>愿你未来的路铺满鲜花与阳光。</p>
+            <button class="btn-gift" onclick="showSurprise()">点击开启惊喜 🎁</button>
+            <div id="surprise">你是世界上最棒的人！✨</div>
+        </div>
+    </div>
+
+    <script>
+        // 自动生成漂浮气球
+        function createBalloon() {
+            const colors = ['#ff7675', '#74b9ff', '#55efc4', '#ffeaa7', '#a29bfe'];
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(balloon);
+
+            setTimeout(() => {
+                balloon.remove();
+            }, 6000);
+        }
+
+        setInterval(createBalloon, 500);
+
+        function showSurprise() {
+            document.getElementById('surprise').style.display = 'block';
+            document.querySelector('.btn-gift').style.display = 'none';
+            
+            // 撒花效果简单模拟
+            for(let i=0; i<30; i++) {
+                setTimeout(createBalloon, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
